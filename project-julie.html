@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Julie Callbot | Nizar Baloubali</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .project-hero {
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 550px 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-text-zone {
+            width: 550px;
+        }
+
+        .hero-img-zone {
+            justify-self: end;
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .img-no-zoom {
+            object-fit: contain !important;
+            filter: grayscale(0) !important;
+            width: auto !important;
+            max-width: 100%;
+            height: 80vh !important;
+        }
+
+        .innovation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .innovation-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            transition: var(--transition);
+        }
+
+        .innovation-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .innovation-card h3 {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .value-item {
+            border-left: 2px solid rgba(255, 255, 255, 0.1);
+            padding-left: 20px;
+        }
+
+        .value-item h4 {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--color-text-dim);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+    <nav class="navbar"><a href="home.html" class="logo">NIZAR BALOUBALI</a><div class="menu-toggle"><span></span><span></span><span></span></div>
+        <ul class="nav-links">
+            <li><a href="home.html">BACK</a></li>
+            <li><a href="projects.html">WORK</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section class="project-hero">
+            <div class="reveal hero-text-zone">
+                <span class="sub-header">EXPÉRIENCE : FM DIGITS (STAGE – PROJET RAG) // 2025</span>
+                <h1 class="giant-text" style="font-size: clamp(3rem, 10vw, 8rem); min-height: 1.6em;"
+                    data-lines="JULIE;CALLBOT"></h1>
+                <p class="body-text">
+                    L'Agent de Nouvelle Génération : Julie n'est pas un simple répondeur vocal, mais un orchestrateur
+                    intelligent capable de gérer des processus end-to-end, de la compréhension vocale à l'action
+                    concrète.
+                </p>
+                <div style="margin-top: 40px;">
+                    <span class="sub-header">TECH STACK PROTOTYPE</span>
+                    <p class="project-tags">LANGGRAPH // GPT-4o // WHISPER // CHROMADB // FASTAPI</p>
+                </div>
+
+                <div class="github-access-wrap reveal" style="margin-top: 50px;">
+                    <span class="terminal-status">BRANCH: MAIN</span>
+                    <a href="https://github.com/nizarbll/Julie" target="_blank" class="github-btn-terminal">
+                        <img src="assets/img/github.jpg" alt="GitHub" class="github-icon-img">
+                        <span>ACCESS REPOSITORY.SYS</span>
+                    </a>
+                </div>
+            </div>
+            <div class="reveal hero-img-zone">
+                <img src="assets/img/bot1.jpg" alt="Julie Callbot" class="img-no-zoom">
+            </div>
+        </section>
+
+        <section style="padding: 10vh 0;">
+            <div class="reveal">
+                <span class="sub-header">01 // INNOVATIONS TECHNIQUES</span>
+                <h2 class="project-title" data-lines="ARCHITECTURE;OPTIMISÉE"></h2>
+                <p class="body-text" style="margin-bottom: 40px;">
+                    Pour garantir une fiabilité maximale, le projet repose sur trois piliers techniques avancés visant à
+                    supprimer toute friction dans l'interaction homme-machine.
+                </p>
+
+                <div class="innovation-grid">
+                    <div class="innovation-card reveal">
+                        <h3>DÉCOMPOSITION GRANULAIRE</h3>
+                        <p class="body-text" style="font-size: 0.9rem;">Utilisation d'un Agent Supérieur (Orchestrateur)
+                            qui déconstruit chaque demande complexe en micro-tâches avec priorité dynamique.</p>
+                    </div>
+                    <div class="innovation-card reveal">
+                        <h3>TOOL ERROR HANDLING</h3>
+                        <p class="body-text" style="font-size: 0.9rem;">Gestion d'erreurs robuste : si un outil (API,
+                            SQL, RAG) échoue, l'agent analyse l'erreur et propose une alternative sans interruption.</p>
+                    </div>
+                    <div class="innovation-card reveal">
+                        <h3>CORRECTION STT INTELLIGENTE</h3>
+                        <p class="body-text" style="font-size: 0.9rem;">Couche post-Whisper détectant et corrigeant les
+                            erreurs de transcription (bruit, accents) avant l'analyse par le LLM.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 10vh 0; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 100px;">
+                <div class="reveal">
+                    <span class="sub-header">02 // OMNICANALITÉ</span>
+                    <h2 class="project-title" data-lines="EXPÉRIENCE;FLUIDE"></h2>
+                    <p class="body-text">
+                        L'expérience ne s'arrête pas à la voix. Julie assure une continuité de service par une clôture
+                        automatique par Email (récapitulatif complet, statut, documents).
+                    </p>
+                </div>
+                <div class="reveal">
+                    <h2 class="project-title" data-lines="ESCALADE;AUGMENTÉE"></h2>
+                    <p class="body-text">
+                        Lors d'un transfert humain, le conseiller reçoit un dashboard complet : résumé de la
+                        conversation, raison de l'escalade et contexte client déjà extrait. Zéro répétition pour le
+                        client.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 10vh 0; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+            <div class="reveal">
+                <span class="sub-header">03 // VALEUR AJOUTÉE</span>
+                <div class="value-grid">
+                    <div class="value-item reveal">
+                        <h4>EFFICACITÉ OPÉRATIONNELLE</h4>
+                        <p class="body-text" style="font-size: 0.9rem;">Réduction drastique du temps de traitement des
+                            appels simples par l'automatisation intelligente.</p>
+                    </div>
+                    <div class="value-item reveal">
+                        <h4>ZÉRO FRICTION</h4>
+                        <p class="body-text" style="font-size: 0.9rem;">Transition fluide bot-humain grâce au transfert
+                            de contexte intégral et intelligent.</p>
+                    </div>
+                    <div class="value-item reveal">
+                        <h4>ROBUSTESSE SYSTÈME</h4>
+                        <p class="body-text" style="font-size: 0.9rem;">Haute tolérance aux erreurs grâce à la
+                            décomposition des tâches et à la correction du langage.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 10vh 0; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+            <div class="reveal">
+                <span class="sub-header">PHILOSOPHIE // UNIQUE SELLING POINT</span>
+                <p class="body-text" style="max-width: 1000px; font-size: 1.4rem; color: #fff; line-height: 1.4;">
+                    Pourquoi ce projet est unique ? Il démontre notre capacité à concevoir une IA qui ne se contente pas
+                    de "parler", mais qui agit en interaction directe avec les outils de l'entreprise et les besoins
+                    réels des agents humains.
+                </p>
+            </div>
+        </section>
+
+        <section style="padding: 10vh 0; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+            <div class="reveal" style="max-width: 800px;">
+                <span class="sub-header">TECH STACK DÉTAILLÉE</span>
+                <p class="project-tags" style="font-size: 1rem; color: #fff; margin-top: 20px;">
+                    INTELLIGENCE: LangGraph, GPT-4o / GPT-3.5<br>
+                    VOIX: OpenAI Whisper (Custom STT Correction), OpenAI Alloy (TTS)<br>
+                    OUTILS: ChromaDB (RAG), SQL Agent, SMTP Server<br>
+                    INTERFACE: FastAPI & Monitoring Dashboard
+                </p>
+            </div>
+        </section>
+    </main>
+
+
+    <footer><a href="admin-login.html" class="admin-link">[ ACCESS_ROOT ]</a><span>© 2025 NIZAR BALOUBALI</span>
+        <span>AGENTIC AI BRANCH // JULIE PROTOCOL</span>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
+
+

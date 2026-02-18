@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Protocol Access</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #050505;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .login-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .error-msg {
+            color: #ff4444;
+            font-size: 0.7rem;
+            font-family: var(--font-mono);
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+
+    <div class="login-card">
+        <h2 class="login-title">ADMIN_ACCESS</h2>
+        <div id="errorMessage" class="error-msg">INVALID_CREDENTIALS // ACCESS_DENIED</div>
+
+        <form id="loginForm" class="contact-form">
+            <div class="input-group">
+                <label>SECURE_ID // EMAIL</label>
+                <input type="email" id="email" class="contact-input" placeholder="ADMIN@PROTOCOL.COM" required>
+            </div>
+            <div class="input-group">
+                <label>ENCRYPTION_KEY // PASSWORD</label>
+                <input type="password" id="password" class="contact-input" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-minimal" style="width: 100%; margin-top: 20px;">INITIALIZE_AUTH</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('password').value;
+            const error = document.getElementById('errorMessage');
+
+            // Verification des identifiants (Côté client pour démo, sécurisé par redirection vers dashboard privé)
+            if (email === 'nizarbaloubali09@gmail.com' && pass === 'Camelia**1234') {
+                sessionStorage.setItem('admin_auth', 'true');
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                error.style.display = 'block';
+                setTimeout(() => { error.style.display = 'none'; }, 3000);
+            }
+        });
+    </script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

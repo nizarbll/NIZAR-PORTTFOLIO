@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcadia Zone | Nizar Baloubali</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .video-hero {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            background: #000;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 25vh;
+            overflow: hidden;
+        }
+
+        .video-hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+        }
+
+        .content-overlay {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .tech-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            transition: var(--transition);
+        }
+
+        .tech-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .tech-card h3 {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .tech-pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tech-pill {
+            padding: 5px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--color-text-dim);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+    <nav class="navbar"><a href="home.html" class="logo">NIZAR BALOUBALI</a><div class="menu-toggle"><span></span><span></span><span></span></div>
+        <ul class="nav-links">
+            <li><a href="home.html">BACK</a></li>
+            <li><a href="projects.html">WORK</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section class="video-hero">
+            <video autoplay muted loop playsinline poster="assets/img/webgames.jpg" preload="auto">
+                <source src="assets/vid/webgames.mp4" type="video/mp4">
+            </video>
+            <div class="content-overlay reveal">
+                <span class="sub-header">EXPÉRIENCE : FM DIGITS (STAGE – PROJET RAG) // 2025</span>
+                <h1 class="giant-text" data-lines="ARCADIA;ZONE"></h1>
+                <p class="body-text" style="max-width: 800px; margin: 30px auto;">
+                    Plateforme Web Gaming Full-Stack : Authentification sécurisée, immersion visuelle et gestion de
+                    catalogue dynamique.
+                </p>
+            </div>
+        </section>
+
+        <section style="padding: 10vh 0;">
+            <div class="reveal">
+                <span class="sub-header">01 // CONTEXTE & OBJECTIFS</span>
+                <h2 class="project-title" data-lines="ARCHITECTURE;MODULAIRE"></h2>
+                <p class="body-text" style="margin-bottom: 40px;">
+                    Conception d’une plateforme gaming complète avec une séparation claire entre Frontend, Backend et
+                    Base de données pour une scalabilité optimale.
+                </p>
+                <div class="info-grid">
+                    <div class="tech-card reveal">
+                        <h3>MISIONS CLÉS</h3>
+                        <ul class="body-text" style="font-size: 0.9rem; list-style-type: none;">
+                            <li>• Système d’authentification robuste (Hashage, Sessions)</li>
+                            <li>• Modélisation conceptuelle (MCD) via PowerAMC</li>
+                            <li>• Expérience utilisateur immersive (Glassmorphism)</li>
+                            <li>• Catalogue de jeux dynamique en temps réel</li>
+                        </ul>
+                    </div>
+                    <div class="tech-card reveal">
+                        <h3>LOGIQUE BACKEND</h3>
+                        <p class="body-text" style="font-size: 0.9rem;">
+                            Implémentation en PHP 8 avec requêtes préparées pour une protection totale contre les
+                            injections SQL et une gestion fluide des profils utilisateurs.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 10vh 0; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+            <div class="reveal">
+                <span class="sub-header">02 // TRAVAIL RÉALISÉ</span>
+                <h2 class="project-title" data-lines="FULLSTACK;ENGINEERING"></h2>
+
+                <div class="info-grid">
+                    <div class="reveal">
+                        <h3 class="sub-header" style="color: #fff; letter-spacing: 2px;">SÉCURITÉ & PROFILS</h3>
+                        <p class="body-text" style="font-size: 0.9rem; margin-bottom: 20px;">
+                            Gestion sécurisée des comptes, avatars personnalisés et tableaux de bord utilisateurs
+                            dynamiques. Protection avancée des sessions.
+                        </p>
+                    </div>
+                    <div class="reveal">
+                        <h3 class="sub-header" style="color: #fff; letter-spacing: 2px;">BASE DE DONNÉES</h3>
+                        <p class="body-text" style="font-size: 0.9rem;">
+                            Schéma relationnel normalisé sous MySQL/MariaDB. Modélisation via MPD pour une intégrité
+                            parfaite des relations (User, Profiles, Games).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 10vh 0; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 100px;">
+                <div class="reveal">
+                    <span class="sub-header">03 // RÉSULTATS & TECH</span>
+                    <h2 class="project-title" data-lines="IMPACT;VISUEL"></h2>
+                    <p class="body-text">
+                        Plateforme fonctionnelle, sécurisée et scalable offrant une expérience immersive grâce à des
+                        animations fluides et un design responsive.
+                    </p>
+                </div>
+                <div class="reveal">
+                    <span class="sub-header">TECHNOLOGIES</span>
+                    <div class="tech-pill-container">
+                        <span class="tech-pill">PHP 8</span>
+                        <span class="tech-pill">MYSQL</span>
+                        <span class="tech-pill">POWERAMC</span>
+                        <span class="tech-pill">JAVASCRIPT</span>
+                        <span class="tech-pill">UML / MCD</span>
+                        <span class="tech-pill">MVC</span>
+                        <span class="tech-pill">GLASSMORPHISM</span>
+                    </div>
+
+                    <div class="github-access-wrap reveal" style="margin-top: 40px;">
+                        <span class="terminal-status">STATUS: PUBLIC_SOURCE</span>
+                        <a href="https://github.com/nizarbll/WEBGAMES" target="_blank" class="github-btn-terminal">
+                            <img src="assets/img/github.jpg" alt="GitHub" class="github-icon-img">
+                            <span>ACCESS GAME REPOSITORY</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer><a href="admin-login.html" class="admin-link">[ ACCESS_ROOT ]</a><span>© 2025 NIZAR BALOUBALI</span>
+        <span>GAME DEVELOPMENT LOGS // ARCADIA BRANCH</span>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
+

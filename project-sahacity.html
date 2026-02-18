@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saha City | Nizar Baloubali</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .video-hero {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            background: #000;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 25vh;
+            overflow: hidden;
+        }
+
+        .video-hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+        }
+
+        .content-overlay {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 5%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+    <nav class="navbar"><a href="home.html" class="logo">NIZAR BALOUBALI</a><div class="menu-toggle"><span></span><span></span><span></span></div>
+        <ul class="nav-links">
+            <li><a href="home.html">BACK</a></li>
+            <li><a href="projects.html">WORK</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section class="video-hero">
+            <video autoplay muted loop playsinline poster="assets/img/Sahacity.jpg" preload="auto">
+                <source src="assets/vid/sahacity.mp4" type="video/mp4">
+            </video>
+            <div class="content-overlay reveal">
+                <span class="sub-header">EXPÉRIENCE : FM DIGITS (STAGE – PROJET RAG) // 2025</span>
+                <h1 class="giant-text" data-lines="SAHA;CITY"></h1>
+                <p class="body-text" style="max-width: 800px; margin: 30px auto;">
+                    Un jeu de société éducatif conçu pour briser les tabous et sensibiliser à la santé sexuelle et
+                    reproductive à travers une expérience ludique et immersive.
+                </p>
+            </div>
+        </section>
+
+        <section style="padding: 15vh 0;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 100px;">
+                <div class="reveal">
+                    <h3 class="project-title" data-lines="DESIGN THINKING"></h3>
+                    <p class="body-text">
+                        Développé lors du Digi-Hackathon, Saha City est le résultat d'une collaboration
+                        pluridisciplinaire. Nous avons utilisé le game design pour transformer des informations
+                        complexes en mécaniques de jeu engageantes.
+                    </p>
+                </div>
+                <div class="reveal">
+                    <h3 class="project-title" data-lines="IMPACT VISUEL"></h3>
+                    <p class="body-text">
+                        L'identité visuelle du projet (SahaCity.jpg) a été pensée pour être moderne, accessible et
+                        déstigmatisante, favorisant un dialogue ouvert et éducatif.
+                    </p>
+                    <div style="margin-top: 40px;">
+                        <span class="sub-header">EXPERTISE</span>
+                        <p class="project-tags">UX DESIGN // GAME DESIGN // STRATÉGIE SOCIALE</p>
+                    </div>
+
+                    <div class="github-access-wrap reveal" style="margin-top: 40px;">
+                        <span class="terminal-status">ENCRYPTED: UX_STORYBOARD</span>
+                        <a href="https://github.com/nizarbll" target="_blank" class="github-btn-terminal">
+                            <img src="assets/img/github.jpg" alt="GitHub" class="github-icon-img">
+                            <span>BYPASS DESIGN.BIN</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer><a href="admin-login.html" class="admin-link">[ ACCESS_ROOT ]</a><span>© 2025 NIZAR BALOUBALI</span>
+        <span>SOCIAL DESIGN LOGS</span>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
+

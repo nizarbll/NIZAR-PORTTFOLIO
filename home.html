@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nizar Baloubali | DS & IA Engineer</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="icon" type="image/jpeg" href="ENSA AGADIR Logo.jpg">
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+
+    <nav class="navbar"><a href="home.html" class="logo">NIZAR BALOUBALI</a><div class="menu-toggle"><span></span><span></span><span></span></div>
+        <ul class="nav-links">
+            <li><a href="home.html" class="active">HOME</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="projects.html">PROJECTS</a></li>
+            <li><a href="experience.html">EXPERIENCE</a></li>
+            <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <!-- Hero -->
+        <section id="home">
+            <span class="sub-header reveal">ÉTUDIANT INGÉNIEUR</span>
+            <h1 class="giant-text reveal">DATA <br> <span class="ampersand">&</span> AI.</h1>
+            <p class="body-text reveal">
+                Étudiant en 4ᵉ année à l'ENSA Agadir, spécialisé en Data Science et IA. Passionné par les technologies
+                émergentes et le développement d'agents IA intelligents.
+            </p>
+
+            <div style="margin-top: 50px;" class="reveal">
+                <span id="typing-text" class="sub-header" style="color: #fff;"
+                    data-lines="MACHINE LEARNING;DEEP LEARNING;AGENTIC AI;DATA SCIENCE"></span>
+            </div>
+
+            <!-- Mini Game Integration -->
+            <div class="game-container reveal">
+                <canvas id="game-canvas"></canvas>
+                <div class="game-overlay">
+                    <span class="sub-header" style="font-size: 0.5rem;">INTERACTIVE NEURAL MESH // TOUCH TO
+                        DISTURB</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 80px;" class="reveal">
+                <a href="#projects" class="btn-minimal">EXPLORE WORKS</a>
+            </div>
+            <!-- System Dashboard -->
+            <!-- System Dashboard (Speedometer Version) -->
+            <div class="system-dashboard reveal" style="margin-top: 100px;">
+                <!-- New Speedometer Gauge -->
+                <div class="speedometer-container">
+                    <span class="dash-label" style="position: absolute; top: 20px; left: 20px;">REALTIME_SPEED</span>
+                    <div class="gauge-wrapper">
+                        <div class="gauge-body"></div>
+                        <div class="gauge-fill" id="gaugeFill"></div>
+                        <div class="gauge-needle" id="gaugeNeedle"></div>
+                        <div class="gauge-center"></div>
+                    </div>
+                    <span class="dash-value large" id="dashSpeed">0 <span class="dash-unit">km/h</span></span>
+                </div>
+
+                <div class="dash-nav">
+                    <a href="projects.html" class="nav-port">
+                        <span>PORT_01</span>
+                        <span class="dash-label">PROJECTS</span>
+                    </a>
+                    <a href="experience.html" class="nav-port">
+                        <span>PORT_02</span>
+                        <span class="dash-label">EXPERIENCE</span>
+                    </a>
+                    <a href="about.html" class="nav-port">
+                        <span>PORT_03</span>
+                        <span class="dash-label">ABOUT</span>
+                    </a>
+                    <a href="contact.html" class="nav-port">
+                        <span>PORT_04</span>
+                        <span class="dash-label">CONTACT</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="project-display-system reveal">
+            <!-- HUD Overlays & Decorations -->
+            <div class="display-overlay"></div>
+            <div class="system-status">SYSTEM_STATUS: ACTIVE // SECTOR_PROJECTS</div>
+            <div class="system-coords">COORD_X: 32.23 // COORD_Y: -8.01</div>
+
+            <div class="deco-arrow arrow-tl"></div>
+            <div class="deco-arrow arrow-tr"></div>
+            <div class="deco-arrow arrow-bl"></div>
+            <div class="deco-arrow arrow-br"></div>
+
+            <div class="side-decor side-left">NAV_V_01 // XT-7</div>
+            <div class="side-decor side-right">SECURE_LINK // TR-9</div>
+
+            <!-- Slide 1: Julie -->
+            <div class="project-slide active" onclick="location.href='project-julie.html'">
+                <div class="slide-img">
+                    <img src="assets/img/bot.jpg" alt="Julie Callbot">
+                </div>
+                <div class="slide-content">
+                    <span class="sub-header">ORCHESTRATEUR IA // OMNICANAL</span>
+                    <h3 class="project-title" data-lines="JULIE;CALLBOT"></h3>
+                    <p class="project-tags">LANGGRAPH // GPT-4o // WHISPER // FASTAPI</p>
+                    <div class="click-indicator">INITIALIZE_CONNECTION</div>
+                </div>
+            </div>
+
+            <!-- Slide 2: Web Games -->
+            <div class="project-slide" onclick="location.href='project-webgames.html'">
+                <div class="slide-img">
+                    <img src="assets/img/webgames.jpg" alt="Web Games">
+                </div>
+                <div class="slide-content">
+                    <span class="sub-header">PROJET GAMING // ARCADIA</span>
+                    <h3 class="project-title" data-lines="ARCADIA;ZONE"></h3>
+                    <p class="project-tags">PHP 8 // MYSQL // MVC</p>
+                    <div class="click-indicator">INITIALIZE_CONNECTION</div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Business Intelligence -->
+            <div class="project-slide" onclick="location.href='project-data.html'">
+                <div class="slide-img">
+                    <img src="assets/img/dataanalisys.jpg" alt="BI Analysis">
+                </div>
+                <div class="slide-content">
+                    <span class="sub-header">PROJET BI // CARREFOUR</span>
+                    <h3 class="project-title" data-lines="SYSTÈME;DÉCISIONNEL"></h3>
+                    <p class="project-tags">POWER BI // ETL // DAX // SQL</p>
+                    <div class="click-indicator">INITIALIZE_CONNECTION</div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Library System -->
+            <div class="project-slide" onclick="location.href='project-library.html'">
+                <div class="slide-img">
+                    <img src="assets/img/librerieuniversitere.jpg" alt="University Library">
+                </div>
+                <div class="slide-content">
+                    <span class="sub-header">DATABASE // FULL-STACK</span>
+                    <h3 class="project-title" data-lines="LIBRARY;SYSTEM"></h3>
+                    <p class="project-tags">ORACLE // REACT 19 // FLASK</p>
+                    <div class="click-indicator">INITIALIZE_CONNECTION</div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Saha City -->
+            <div class="project-slide" onclick="location.href='project-sahacity.html'">
+                <div class="slide-img">
+                    <img src="assets/img/Sahacity.jpg" alt="Saha City">
+                </div>
+                <div class="slide-content">
+                    <span class="sub-header">SOCIAL // GAME DESIGN</span>
+                    <h3 class="project-title" data-lines="SAHA CITY"></h3>
+                    <p class="project-tags">UX // STRATEGY // DESIGN</p>
+                    <div class="click-indicator">INITIALIZE_CONNECTION</div>
+                </div>
+            </div>
+
+            <!-- Navigation Arrows -->
+            <div class="display-nav-btn prev-btn" id="prevProject">&lt;</div>
+            <div class="display-nav-btn next-btn" id="nextProject">&gt;</div>
+
+            <!-- Navigation Controls (Dots) -->
+            <div class="nav-controls">
+                <div class="nav-dot active" data-index="0"></div>
+                <div class="nav-dot" data-index="1"></div>
+                <div class="nav-dot" data-index="2"></div>
+                <div class="nav-dot" data-index="3"></div>
+                <div class="nav-dot" data-index="4"></div>
+            </div>
+        </section>
+
+        <!-- GitHub Command Portal -->
+        <div class="github-portal-wrap" onclick="window.open('https://github.com/nizarbll', '_blank')">
+            <div class="portal-bg"></div>
+            <div class="scan-line"></div>
+            <a href="https://github.com/nizarbll" target="_blank" class="portal-content">
+                <span class="portal-sub">ESTABLISH CONNECTION</span>
+                <h2 class="portal-title">GITHUB <br> COMMAND</h2>
+                <span class="portal-sub">OPEN SOURCE PROTOCOL // 2025</span>
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        <a href="admin-login.html" class="admin-link">[ ACCESS_ROOT ]</a>
+        <span>© 2025 NIZAR BALOUBALI</span>
+        <span>ENSA AGADIR // DS & IA PROTOCOL</span>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
+

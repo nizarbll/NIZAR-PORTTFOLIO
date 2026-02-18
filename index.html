@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocol Initialization | Nizar Baloubali</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=JetBrains+Mono:wght@300;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #ffffff;
+            --color-accent: #707070;
+            --font-heading: 'Syncopate', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--color-primary);
+            font-family: var(--font-mono);
+        }
+
+        /* Background Layer */
+        .bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('assets/img/welcomebackground.jpg') no-repeat center center;
+            background-size: cover;
+            filter: brightness(0.3) saturate(1.2);
+            z-index: -1;
+            transform: scale(1.1);
+            animation: bg-slow-zoom 20s linear infinite alternate;
+        }
+
+        @keyframes bg-slow-zoom {
+            from {
+                transform: scale(1.1);
+            }
+
+            to {
+                transform: scale(1.2);
+            }
+        }
+
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+            z-index: 0;
+        }
+
+        /* Glass HUD Panel */
+        .hud-panel {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 60px;
+            border-radius: 2px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+        }
+
+        .hud-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(255, 255, 255, 0.02) 100%);
+            pointer-events: none;
+        }
+
+        /* Corner Decos */
+        .corner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .tl {
+            top: -2px;
+            left: -2px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .tr {
+            top: -2px;
+            right: -2px;
+            border-left: none;
+            border-bottom: none;
+        }
+
+        .bl {
+            bottom: -2px;
+            left: -2px;
+            border-right: none;
+            border-top: none;
+        }
+
+        .br {
+            bottom: -2px;
+            right: -2px;
+            border-left: none;
+            border-top: none;
+        }
+
+        /* Content */
+        .system-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 50px;
+        }
+
+        .protocol-label {
+            font-size: 0.6rem;
+            letter-spacing: 5px;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+        }
+
+        .boot-status {
+            font-size: 0.55rem;
+            color: #fff;
+            padding: 4px 10px;
+            border: 1px solid #fff;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .main-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            line-height: 0.9;
+            margin-bottom: 40px;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .loading-container {
+            margin: 40px 0;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .bar-wrap {
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            position: absolute;
+            height: 100%;
+            width: 0%;
+            background: #fff;
+            box-shadow: 0 0 20px #fff;
+        }
+
+        .log-screen {
+            height: 80px;
+            overflow: hidden;
+            font-size: 0.6rem;
+            color: rgba(255, 255, 255, 0.35);
+            line-height: 1.8;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+        }
+
+        .log-screen div {
+            white-space: nowrap;
+        }
+
+        /* Screen Glitch Effects */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 4px;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0.2;
+        }
+
+        .flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @media (max-width: 1440px) {
+            .hud-panel {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hud-panel {
+                padding: 30px 20px;
+                width: 95%;
+            }
+
+            .main-title {
+                font-size: 2rem;
+                margin-bottom: 30px;
+            }
+
+            .system-header {
+                flex-direction: column;
+                gap: 15px;
+                margin-bottom: 30px;
+            }
+
+            .protocol-label {
+                font-size: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-layer"></div>
+    <div class="bg-overlay"></div>
+    <div class="scanline"></div>
+    <div class="flash" id="flash"></div>
+
+    <div class="hud-panel">
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+
+        <div class="system-header">
+            <div>
+                <span class="protocol-label">INITIALIZATION_PROTOCOL_V4.0</span>
+                <div style="font-size: 0.6rem; color: rgba(255,255,255,0.3); margin-top: 5px;">SOURCE: NIZAR_LABS //
+                    AGADIR_HQ</div>
+            </div>
+            <div class="boot-status">ACTIVE_SYNC</div>
+        </div>
+
+        <h1 class="main-title">LOADING<br>INTERFACE</h1>
+
+        <div class="loading-container">
+            <div class="progress-meta">
+                <span id="stat-text">DECRYPTING_SYSTEM_CORES</span>
+                <span><span id="pct">0</span>%</span>
+            </div>
+            <div class="bar-wrap">
+                <div class="bar-fill" id="bar"></div>
+            </div>
+        </div>
+
+        <div class="log-screen" id="logs">
+            <div style="color: #fff;">> INITIALIZING BOOT SEQUENCE...</div>
+        </div>
+    </div>
+
+    <script>
+        const bar = document.getElementById('bar');
+        const pct = document.getElementById('pct');
+        const logs = document.getElementById('logs');
+        const stat = document.getElementById('stat-text');
+        const flash = document.getElementById('flash');
+
+        const logLines = [
+            "> Establishing Secure Link...",
+            "> Bypassing Firewall Layer 7...",
+            "> Loading Neural Mesh Grid...",
+            "> Allocating Memory Buffers...",
+            "> Syncing 3D Render Engine...",
+            "> Authenticating Identity Profile...",
+            "> Purging Temporary Cache...",
+            "> Core Intelligence: ONLINE",
+            "> Ready for User Input..."
+        ];
+
+        const statusMessages = [
+            "SCANNING_RESOURCES",
+            "CONNECTING_TO_HUB",
+            "LOADING_ASSETS",
+            "FINALIZING_UI",
+            "INTERFACE_READY"
+        ];
+
+        let progress = 0;
+        const duration = 5000;
+        const fps = 60;
+        const increment = 100 / (duration / (1000 / fps));
+
+        let logIndex = 0;
+
+        const update = setInterval(() => {
+            progress += increment;
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(update);
+                finalize();
+            }
+
+            bar.style.width = progress + '%';
+            pct.textContent = Math.floor(progress);
+
+            // Update status message
+            const msgIdx = Math.floor((progress / 100) * statusMessages.length);
+            stat.textContent = statusMessages[Math.min(msgIdx, statusMessages.length - 1)];
+        }, 1000 / fps);
+
+        // Add random logs
+        const logUpdater = setInterval(() => {
+            if (progress < 100) {
+                const line = document.createElement('div');
+                line.textContent = logLines[logIndex % logLines.length];
+                logs.appendChild(line);
+                logs.scrollTop = logs.scrollHeight;
+                logIndex++;
+                if (logs.children.length > 5) logs.removeChild(logs.firstChild);
+            } else {
+                clearInterval(logUpdater);
+            }
+        }, 600);
+
+        function finalize() {
+            setTimeout(() => {
+                flash.style.transition = 'opacity 0.6s ease';
+                flash.style.opacity = '1';
+                setTimeout(() => {
+                    window.location.href = 'home.html';
+                }, 600);
+            }, 500);
+        }
+    </script>
+</body>
+
+</html>

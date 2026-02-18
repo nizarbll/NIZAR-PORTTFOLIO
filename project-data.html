@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Intelligence Carrefour | Nizar Baloubali</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .video-hero {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            background: #000;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 25vh;
+            overflow: hidden;
+        }
+
+        .video-hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            
+        }
+
+        .content-overlay {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            transition: var(--transition);
+        }
+
+        .step-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .step-card h3 {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .tech-pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .tech-pill {
+            padding: 5px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--color-text-dim);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+    <nav class="navbar"><a href="home.html" class="logo">NIZAR BALOUBALI</a><div class="menu-toggle"><span></span><span></span><span></span></div>
+        <ul class="nav-links">
+            <li><a href="home.html">BACK</a></li>
+            <li><a href="projects.html">WORK</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section class="video-hero">
+            <video autoplay muted loop playsinline>
+                <source src="assets/vid/dataanalysis.mp4" type="video/mp4">
+            </video>
+            <div class="content-overlay reveal">
+                <span class="sub-header">EXPÉRIENCE : FM DIGITS (STAGE – PROJET RAG) // 2025</span>
+                <h1 class="giant-text" data-lines="SYSTÈME;DÉCISIONNEL"></h1>
+                <p class="body-text" style="max-width: 800px; margin: 30px auto;">
+                    Analyse des ventes e-commerce Carrefour (2020-2021) : de la donnée brute au tableau de bord
+                    stratégique.
+                </p>
+            </div>
+        </section>
+
+        <section style="padding: 10vh 0;">
+            <div class="reveal">
+                <span class="sub-header">01 // CONTEXTE & OBJECTIFS</span>
+                <h2 class="project-title" data-lines="PIPELINE;BI COMPLET"></h2>
+                <p class="body-text" style="margin-bottom: 40px;">
+                    Réalisation d'une solution de bout en bout visant à transformer les données massives de vente en
+                    leviers de performance commerciale.
+                </p>
+                <div class="info-grid">
+                    <div class="step-card reveal">
+                        <h3>OBJECTIFS CLÉS</h3>
+                        <ul class="body-text" style="font-size: 0.9rem; list-style-type: none;">
+                            <li>• Mise en place d’un pipeline ETL complet</li>
+                            <li>• Conception d’un Data Warehouse en schéma en étoile</li>
+                            <li>• Construction de KPIs décisionnels avancés</li>
+                            <li>• Développement de dashboards interactifs</li>
+                        </ul>
+                    </div>
+                    <div class="step-card reveal">
+                        <h3>MODÉLISATION</h3>
+                        <p class="body-text" style="font-size: 0.9rem;">
+                            Architecture Fact_Sales connectée à 7 dimensions clés : Date, Client, Produit, Paiement,
+                            Statut, Géographie et Remboursement.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 10vh 0; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+            <div class="reveal">
+                <span class="sub-header">02 // TRAVAIL RÉALISÉ</span>
+                <h2 class="project-title" data-lines="DATA;ENGINEERING"></h2>
+
+                <div class="info-grid">
+                    <div class="reveal">
+                        <h3 class="sub-header" style="color: #fff; letter-spacing: 2px;">PROCESSUS ETL & DAX</h3>
+                        <p class="body-text" style="font-size: 0.9rem; margin-bottom: 20px;">
+                            Nettoyage et normalisation sur Kaggle Dataset. Création de mesures DAX complexes : CA
+                            (global, YTD, MoM, YoY), Panier moyen, Taux d'annulation et Croissance annuelle.
+                        </p>
+                    </div>
+                    <div class="reveal">
+                        <h3 class="sub-header" style="color: #fff; letter-spacing: 2px;">VISUALISATION</h3>
+                        <p class="body-text" style="font-size: 0.9rem;">
+                            Conception de 5 vues stratégiques : Performance commerciale, Analyse temporelle,
+                            Comportement clients, Catégories produits et Analyse des pertes/annulations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 10vh 0; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 100px;">
+                <div class="reveal">
+                    <span class="sub-header">03 // RÉSULTATS</span>
+                    <h2 class="project-title" data-lines="IMPACT;DÉCISIONNEL"></h2>
+                    <p class="body-text">
+                        Plateforme permettant une analyse granulaire de la rentabilité et une identification immédiate
+                        des causes de pertes de revenus. Aide à la décision stratégique par drill-down analytique
+                        performant.
+                    </p>
+                </div>
+                <div class="reveal">
+                    <span class="sub-header">TECHNOLOGIES UTILISÉES</span>
+                    <div class="tech-pill-container">
+                        <span class="tech-pill">POWER BI</span>
+                        <span class="tech-pill">POWER QUERY</span>
+                        <span class="tech-pill">DAX</span>
+                        <span class="tech-pill">STAR SCHEMA</span>
+                        <span class="tech-pill">ETL</span>
+                        <span class="tech-pill">DATA MODELING</span>
+                        <span class="tech-pill">SQL</span>
+                    </div>
+
+                    <div class="github-access-wrap reveal" style="margin-top: 40px;">
+                        <span class="terminal-status">CONNECTED: ANALYTICS_DB</span>
+                        <a href="https://github.com/nizarbll/business-intelligence-reports" target="_blank"
+                            class="github-btn-terminal">
+                            <img src="assets/img/github.jpg" alt="GitHub" class="github-icon-img">
+                            <span>ACCESS BI REPOSITORY</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer><a href="admin-login.html" class="admin-link">[ ACCESS_ROOT ]</a><span>© 2025 NIZAR BALOUBALI</span>
+        <span>DATA ARCHITECTURE LOGS // DECISIONAL BRANCH</span>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
+
+
+

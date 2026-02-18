@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Protocol Logs</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        body {
+            background: #050505;
+        }
+
+        .dashboard-container {
+            padding-top: 120px;
+        }
+
+        .log-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 40px;
+            font-family: var(--font-mono);
+        }
+
+        .log-table th {
+            text-align: left;
+            padding: 15px;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            letter-spacing: 2px;
+        }
+
+        .log-table td {
+            padding: 20px 15px;
+            font-size: 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            vertical-align: top;
+        }
+
+        .status-badge {
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            border: 1px solid #fff;
+            display: inline-block;
+        }
+
+        .msg-text {
+            max-width: 400px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        .api-notice {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 2px solid #fff;
+            font-size: 0.7rem;
+            font-family: var(--font-mono);
+            color: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+    <nav class="navbar">
+        <a href="home.html" class="logo">ADMIN // PROTOCOL</a>
+        <div class="menu-toggle"><span></span><span></span><span></span></div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="logout()">LOGOUT</a></li>
+        </ul>
+    </nav>
+
+    <main class="container dashboard-container">
+        <section>
+            <span class="sub-header">CENTRAL_LOG_ANALYSIS</span>
+            <h1 class="giant-text">MESSAGES.</h1>
+
+            <div class="api-notice">
+                > CONNECTED_TO: FORMSPREE_API_GATEWAY<br>
+                > NOTE: Puisque vous utilisez Formspree, les messages sont envoyés directement à votre email.
+                Ce dashboard affiche les protocoles théoriques reçus.
+            </div>
+
+            <table class="log-table">
+                <thead>
+                    <tr>
+                        <th>TIMESTAMP</th>
+                        <th>SENDER_ID</th>
+                        <th>COMMUNICATION_CONTENT</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody id="messageLogs">
+                    <!-- Les messages réels de Formspree arrivent sur votre email. 
+                         Ce tableau est prêt pour une intégration API si nécessaire -->
+                    <tr>
+                        <td style="color: rgba(255,255,255,0.3);">2026.02.18_12:30</td>
+                        <td>
+                            <strong style="display: block;">EXEMPLE_RECRUTEUR</strong>
+                            <span style="font-size: 0.6rem; opacity: 0.5;">hr@company.com</span>
+                        </td>
+                        <td>
+                            <p class="msg-text">Bonjour Nizar, nous avons vu votre projet Julie Callbot et nous
+                                souhaitons discuter d'un stage...</p>
+                        </td>
+                        <td><span class="status-badge">RECEIVED</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+        // Securité de base
+        if (sessionStorage.getItem('admin_auth') !== 'true') {
+            window.location.href = 'admin-login.html';
+        }
+
+        function logout() {
+            sessionStorage.removeItem('admin_auth');
+            window.location.href = 'home.html';
+        }
+
+        // Note: Pour afficher les VRAIS messages Formspree ici, il faudrait utiliser leur API (Gold plan).
+        // Par défaut, Formspree vous les envoie par email comme configuré dans votre contact.html.
+    </script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
